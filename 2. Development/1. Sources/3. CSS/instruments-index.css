@@ -249,15 +249,20 @@
     width: calc(105 * var(--k));
   }
 
-  /* Alto : buis à gauche, cormier à droite, olivier devant */
-  .card--alto .card-img--back-left  { left: calc(-6 * var(--k));    top: calc(49.7 * var(--k)); width: calc(113.4 * var(--k)); }
-  .card--alto .card-img--back-right { left: calc(94.7 * var(--k));  top: calc(49.7 * var(--k)); width: calc(112.2 * var(--k)); }
-  .card--alto .card-img--front      { left: calc(42 * var(--k));    top: calc(37 * var(--k));   width: calc(121.5 * var(--k)); }
+  /* Alto et soprano : 4 photos, cotes des maquettes mobiles 434:967 (alto)
+     et 434:982 (soprano), y = Figma − 44 (barre de menu). Ordre de pile =
+     ordre du DOM : palissandre derrière, puis comme sur Figma. Le palissandre
+     de Figma est une autre découpe (PNG ProPhoto) : sa cote est recalée pour
+     que la flûte du .webp tombe exactement sur celle de la maquette. */
+  .card--alto .card-img--palissandre { left: calc(67.75 * var(--k));  top: calc(69.28 * var(--k));  width: calc(106.34 * var(--k)); }
+  .card--alto .card-img--buis        { left: calc(-8 * var(--k));     top: calc(70.35 * var(--k));  width: calc(103.99 * var(--k)); }
+  .card--alto .card-img--olivier     { left: calc(26.25 * var(--k));  top: calc(59.11 * var(--k));  width: calc(112.13 * var(--k)); }
+  .card--alto .card-img--cormier     { left: calc(105.29 * var(--k)); top: calc(63 * var(--k));     width: calc(112.87 * var(--k)); }
 
-  /* Soprano : olivier à gauche, cormier à droite, buis devant */
-  .card--soprano .card-img--back-left  { left: calc(-10 * var(--k));   top: calc(104.3 * var(--k)); width: calc(106.8 * var(--k)); }
-  .card--soprano .card-img--back-right { left: calc(94.7 * var(--k));  top: calc(104.3 * var(--k)); width: calc(106.8 * var(--k)); }
-  .card--soprano .card-img--front      { left: calc(34.9 * var(--k));  top: calc(85 * var(--k));    width: calc(120.7 * var(--k)); }
+  .card--soprano .card-img--palissandre { left: calc(62.47 * var(--k));  top: calc(120.24 * var(--k)); width: calc(100.5 * var(--k)); }
+  .card--soprano .card-img--olivier     { left: calc(-12.77 * var(--k)); top: calc(119.95 * var(--k)); width: calc(99.29 * var(--k)); }
+  .card--soprano .card-img--buis        { left: calc(19.57 * var(--k));  top: calc(102 * var(--k));    width: calc(111.84 * var(--k)); }
+  .card--soprano .card-img--cormier     { left: calc(95.21 * var(--k));  top: calc(108.58 * var(--k)); width: calc(112.07 * var(--k)); }
 
   /* ---- Textes ---------------------------------------------------------- */
 

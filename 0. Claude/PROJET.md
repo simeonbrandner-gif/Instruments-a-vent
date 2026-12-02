@@ -381,6 +381,8 @@ Les bases on-page sont déjà bonnes (titles/descriptions uniques, un seul h1 pa
 
 ### 2026-12-02 — Relecture de Christoph des textes des 3 nouveaux instruments
 
+- 📱 **Cartes mobiles alto et soprano à 4 flûtes** (maquettes mobiles **434:967** alto et **434:982** soprano, livrées par Simeon) : en ligne, ces cartes n'avaient encore que 3 photos. Classes renommées par bois (`.card-img--palissandre/buis/olivier/cormier`, au lieu de back-left/back-right/front), ordre de pile = ordre Figma (palissandre derrière). Cotes = maquette, y − 44. Le palissandre de Figma est le PNG ProPhoto (autre découpe que le .webp) : cote recalée sur le contour de la flûte. Vérifié en 375×667 : écart nul après facteur `--k`. Textes des cartes inchangés (la maquette dit encore « de » et « olivier et cormier »).
+
 - Son courriel est gardé tel quel dans `1. Crea/Textes/Nouveaux_instruments_2026-11/Retour_Christoph_2026-12-02.txt`. Il a relu **FR et DE** ; en **EN** seulement la fin du Denner.
 - **Appliqué sur le site (3 langues) et dans les 9 .docx** (section « Modifications de Christoph » ajoutée à chacun) :
   - Soprano palissandre FR : adjectifs intervertis — « très brillants dans les aigus, **faciles dans l’attaque et à la sonorité équilibrée** » (il confirme : c’est l’instrument qui est facile d’attaque). EN aligné sur le même ordre (« with an easy attack and a balanced sound »). DE reformulé par lui.
