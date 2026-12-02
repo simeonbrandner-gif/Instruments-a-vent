@@ -393,6 +393,7 @@ Les bases on-page sont déjà bonnes (titles/descriptions uniques, un seul h1 pa
   - (+ virgule obligatoire ajoutée : « Wenn man ihn bearbeitet**,** wird er tiefrot ».)
 - ✅ « Mittelstücke » / « middle joints » pour les « corps interchangeables » : **validé** — Christoph ne l'a pas relevé, Simeon considère que c'est bon (question retirée des .docx).
 - ✅ **Notion à jour (3 arbres)** : pages 00 (sous-menu « Alto/Alt 440 Hz »), 03 (4 groupes + 4ᵉ carte, sous-titres « … et palissandre », alt « Quatre/Vier/Four », H1 « 415 et 440 Hz »), 04 et 05 (section Palissandre/Palisander/Rosewood, bouton, alt de la photo ; encadrés « 🆕 Nouveau » retirés côté FR) et **11 — Alto 440 Hz (alto-denner.html)** : réécrite en FR, **créée** en DE et EN. Glossaires DE/EN : *palissandre* → Palisander / rosewood. Textes = ceux du site, mot pour mot.
+- 🌐 **En ligne** : commit `2ae1eee` poussé, déploiement GitHub Pages OK. Vérifié sur atelier-brandner.ch : les 3 pages alto-denner (FR/DE/EN), les 3 vues d'ensemble (4 liens Denner), les photos palissandre/Denner/groupes en 200, sitemap à 27 URLs, textes corrigés présents (ex. « faciles dans l’attaque… », « Verwandlung eines Originalinstruments »).
 
 ### 2026-11-26 — Trois nouveaux instruments : palissandre (alto + soprano) et alto Denner 440 Hz
 
