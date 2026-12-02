@@ -1,7 +1,7 @@
 # Site Christoph Brandner — Guide projet pour Claude
 
 > Document de référence pour toute nouvelle session de travail sur ce projet.
-> Dernière mise à jour : 2026-09-12
+> Dernière mise à jour : 2026-12-02
 
 **🌐 Site en ligne :** https://atelier-brandner.ch (GitHub Pages, publication automatique à chaque push — miroir : https://simeonbrandner-gif.github.io/Instruments-a-vent/)
 
@@ -17,6 +17,7 @@ Site vitrine statique pour **Christoph Brandner** (le père de Simeon), facteur 
 ## Figma
 
 - Fichier : `yuBBEuLyUAH9UV1vCPUFnB` **depuis le 2026-09-12** (les liens que Simeon envoie pointent sur cette clé ; l'ancienne `c7zvOYoKuuDCGfB5bYqpo0` est gardée ici pour mémoire).
+- **Fichier « Assets - Suivi PROD » `BoticS6YshZJ1GFdcu6Yxf`** (2026-11-26) : frame **D - Instruments 431:948** = vue d'ensemble à **4 instruments** (hautbois, alto Bressan à 4 bois, alto Denner 440, soprano à 4 bois) — c'est la maquette en vigueur de instruments.html, elle remplace 49:1178. Pas de maquette de page pour le Denner (gabarit hautbois réutilisé).
 - Frames desktop en **1440px**, préfixe « D - » (D - Home, D - Instruments…)
 - Frames existantes : Home (0:38), sous-menu Instruments (8:212), **Instruments vue d'ensemble « bois groupés » (49:1178) — c'est la maquette en vigueur** (l'ancienne vue à 7 instruments, 31:816, est remplacée depuis le 2026-07-24), Biographie (7:171), Contact (9:274), Atelier (22:201)
 - **Frames instruments (une par instrument/bois)** : Soprano Reich 415 Buis (30:256) / Olivier (30:312) / Cormier (30:358), Alto Bressan 415 Buis (30:233) / Olivier (30:748) / Cormier (30:680), Hautbois Schlegel 415 (30:279). Les anciennes frames accordéon (1:34/1:56/1:78) sont obsolètes.
@@ -77,8 +78,8 @@ Site_Chr/
 
 **Workflow :** modifier les Sources → lancer `build.sh` → prévisualiser Staging.
 
-`build.sh` appelle **`build.py`** (python3, aucune dépendance), qui assemble les 30 pages
-(10 pages × 3 langues) à partir des partials, des `_i18n/*.conf` et des sources de page,
+`build.sh` appelle **`build.py`** (python3, aucune dépendance), qui assemble les 33 pages
+(11 pages × 3 langues) à partir des partials, des `_i18n/*.conf` et des sources de page,
 et engendre `sitemap.xml`. Les chemins `css/…`, `js/…`, `assets/…` passent par le jeton
 `{{ROOT}}` : vide pour le français (racine), `../` pour `/de` et `/en`.
 Le script **échoue bruyamment** si un jeton `{{…}}` n'est pas remplacé, et signale toute
@@ -102,7 +103,7 @@ og-image), `#jsonld` (facultatif, le bloc `<script>` tel quel) et `#main` (le `<
 - **Layering** : `.site-header` passe à `z-index: 100` en mobile ; à l'intérieur voile 40 < liste 41 < barre 42. Vérifié au-dessus du panneau fixe et du rail des pages instrument (z-index 5).
 
 **Sous-menu Instruments (maquette Figma 8:212) :** l'entrée « Instruments » du menu porte un menu déroulant (`li.has-sub` > `ul.sub-menu`, styles dans layout.css) — panneau noir 245px sous le menu, libellés 20px ExtraBold orange avec 18px au-dessus/en-dessous, filet orange 1px entre chaque entrée. Ouverture au survol et au clavier (focus-within).
-⚠️ **Règle : le sous-menu ne liste QUE les instruments dont la page existe.** À chaque création d'une nouvelle page instrument : (1) créer la source dans **les trois** dossiers `fr/`, `de/`, `en/`, (2) ajouter son entrée dans le `ul.sub-menu` de `_partials/header.html` **et** son libellé dans les trois `_i18n/*.conf`, (3) mettre à jour ce document. Entrées actuelles : « Soprano 415Hz » → soprano.html, « Alto 415Hz » → alto.html, « Hautbois 415Hz » → hautbois.html. Le lien « Instruments » du menu et du footer pointe sur instruments.html (vue d'ensemble).
+⚠️ **Règle : le sous-menu ne liste QUE les instruments dont la page existe.** À chaque création d'une nouvelle page instrument : (1) créer la source dans **les trois** dossiers `fr/`, `de/`, `en/`, (2) ajouter son entrée dans le `ul.sub-menu` de `_partials/header.html` **et** son libellé dans les trois `_i18n/*.conf`, (3) mettre à jour ce document. Entrées actuelles : « Soprano 415Hz » → soprano.html, « Alto 415Hz » → alto.html, « Alto 440Hz » → alto-denner.html (clé `T_SUB_ALTO_440`, depuis le 2026-11-26), « Hautbois 415Hz » → hautbois.html. Le lien « Instruments » du menu et du footer pointe sur instruments.html (vue d'ensemble).
 
 ## Multilingue (FR / DE / EN) — posé le 2026-09-12
 
@@ -273,10 +274,11 @@ La colonne « Notes » décrit la mise en page, commune aux trois.
 | Page | État | Notes |
 |---|---|---|
 | index.html (Accueil) | ✅ faite | héro + section « Pourquoi fabriquer… » |
-| soprano.html | ✅ faite | gabarit une-page (maquette 38:908 transposée) — les 3 bois sur la même page : rail vertical, accordéon, bascule animée |
-| alto.html | ✅ faite | maquette 38:908 — même gabarit une-page |
+| soprano.html | ✅ faite | gabarit une-page (maquette 38:908 transposée) — **4 bois** sur la même page (buis, olivier, cormier, **palissandre** depuis le 2026-11-26) : rail vertical, accordéon, bascule animée |
+| alto.html | ✅ faite | maquette 38:908 — même gabarit une-page, **4 bois** (palissandre ajouté le 2026-11-26) |
+| alto-denner.html | ✅ faite (2026-11-26) | Alto en fa selon J. Denner en 440 Hz — un seul bois (buis), **gabarit hautbois** (pas de rail, pas de section bois), classe `.instrument--denner`. Pas de maquette Figma dédiée |
 | hautbois.html | ✅ faite | maquette 30:279 — un seul bois (buis), pas de section bois |
-| instruments.html | ✅ faite | maquette **49:1178** (refonte du 2026-07-24) — vue d'ensemble à **3 instruments** (bois groupés) : hautbois, alto, soprano ; chacun un titre + un sous-titre orange listant les bois. Zoom au défilement (×1 en bas de fenêtre → ×1,20 en haut) + zoom +10% au survol, **le groupe entier grandit en bloc** (voir gabarit ci-dessous). Remplace l'ancienne vue à 7 instruments (maquette 31:816, un bloc par bois) — snapshot dans `2. Versioning/2026-07-24/` |
+| instruments.html | ✅ faite | maquette **431:948** (2026-11-26, auparavant 49:1178) — vue d'ensemble à **4 instruments** (bois groupés) : hautbois, alto Bressan, alto Denner, soprano ; chacun un titre + un sous-titre orange listant les bois. Zoom au défilement (×1 en bas de fenêtre → ×1,20 en haut) + zoom +10% au survol, **le groupe entier grandit en bloc** (voir gabarit ci-dessous). Remplace l'ancienne vue à 7 instruments (maquette 31:816, un bloc par bois) — snapshot dans `2. Versioning/2026-07-24/` |
 | atelier.html | ✅ faite | maquette 22:201 — colonne de 7 photos, titre condensé, 3 paragraphes, photo têtes de flûtes pleine largeur. Le bloc vidéo (16/9) sera ajouté à la livraison du MP4 — placeholder retiré du site en ligne |
 | biographie.html | ✅ faite | maquette 7:171 — portrait + nom, filet, photo atelier + texte |
 | contact.html | ✅ faite | maquette 9:274 — carte Genève + coordonnées 38px (mailto/tel), photo hautbois pleine largeur. La carte : cliquable → Google Maps sur l'adresse (nouvel onglet, `rel="noopener"`), cadre façon « Fill » Figma (hauteur fixe 676px, `object-fit: cover` centré) qui s'étire à gauche jusqu'à la marge de 18px comme les filets |
@@ -377,6 +379,36 @@ Les bases on-page sont déjà bonnes (titles/descriptions uniques, un seul h1 pa
 
 ## Journal des sessions
 
+### 2026-12-02 — Relecture de Christoph des textes des 3 nouveaux instruments
+
+- Son courriel est gardé tel quel dans `1. Crea/Textes/Nouveaux_instruments_2026-11/Retour_Christoph_2026-12-02.txt`. Il a relu **FR et DE** ; en **EN** seulement la fin du Denner.
+- **Appliqué sur le site (3 langues) et dans les 9 .docx** (section « Modifications de Christoph » ajoutée à chacun) :
+  - Soprano palissandre FR : adjectifs intervertis — « très brillants dans les aigus, **faciles dans l’attaque et à la sonorité équilibrée** » (il confirme : c’est l’instrument qui est facile d’attaque). EN aligné sur le même ordre (« with an easy attack and a balanced sound »). DE reformulé par lui.
+  - Denner FR : fin → « Cet alto est un très bel instrument. Je le fabrique en buis. » ; DE : début (« Verwandlung eines Originalinstruments … in die heutige Stimmung ») et fin (« …das ich in Buchsbaum herstelle ») ; EN : fin → « This alto recorder is a very beautiful instrument. I make it in boxwood. »
+  - Bressan palissandre : FR inchangé ; DE reformulé (« tiefrot » remplace « randenrot »).
+- ⚠️ **Trois écarts avec ce qu'il a écrit, à faire confirmer par Simeon/Christoph** (listés dans les .docx DE, section « Von Claude angepasst — bitte bestätigen ») :
+  - « **brilliant (nicht brillant)** » : il insiste, mais l'orthographe allemande est **« brillant »** (Duden) — « brilliant » est l'anglais. Le site garde « brillant » / « brillanten ».
+  - Ordre des mots dans le relatif du soprano : « und die brillant sind in den hohen Lagen » → « und die **in den hohen Lagen brillant sind** » (verbe en fin de relative).
+  - « **Jakob** Denner » dans sa phrase d'ouverture : le site garde « **Jacob** », comme les 3 autres occurrences du texte allemand et le FR/EN. À changer partout si c'est « Jakob » qu'il veut.
+  - (+ virgule obligatoire ajoutée : « Wenn man ihn bearbeitet**,** wird er tiefrot ».)
+- ✅ « Mittelstücke » / « middle joints » pour les « corps interchangeables » : **validé** — Christoph ne l'a pas relevé, Simeon considère que c'est bon (question retirée des .docx).
+- ✅ **Notion à jour (3 arbres)** : pages 00 (sous-menu « Alto/Alt 440 Hz »), 03 (4 groupes + 4ᵉ carte, sous-titres « … et palissandre », alt « Quatre/Vier/Four », H1 « 415 et 440 Hz »), 04 et 05 (section Palissandre/Palisander/Rosewood, bouton, alt de la photo ; encadrés « 🆕 Nouveau » retirés côté FR) et **11 — Alto 440 Hz (alto-denner.html)** : réécrite en FR, **créée** en DE et EN. Glossaires DE/EN : *palissandre* → Palisander / rosewood. Textes = ceux du site, mot pour mot.
+
+### 2026-11-26 — Trois nouveaux instruments : palissandre (alto + soprano) et alto Denner 440 Hz
+
+- **Maquette** : 431:948 du fichier « Assets - Suivi PROD » (`BoticS6YshZJ1GFdcu6Yxf`). **Textes** : les 3 .doc du 2026-11-05 dans `1. Crea/Textes/` (« alto bressan version palissandre », « soprano reich version palissandre », « description denner 440 »). Reportés dans Notion le 2026-12-02 (voir l'entrée du jour).
+- **Palissandre** ajouté comme 4ᵉ bois sur alto.html et soprano.html, 3 langues : rail, barre mobile, accordéon, photo (`*_palissandre.webp` livrés par Simeon, mêmes dimensions que les autres bois), meta description, JSON-LD `material`. Clé de code `data-wood="palissandre"`. Traductions : **Palisander** (DE), **rosewood** (EN).
+- **Nouvelle page alto-denner.html** (FR/DE/EN), gabarit hautbois. Photo `alto_440_denner_buis.webp` **dérivée par Claude** du PNG `Alto_440_Denner_buis_T6A4307_ProPhoto_01.png` (Pillow, 1250×6149, q82, 344 KB) — Simeon peut la remplacer par son propre export. Cotes desktop : `--media-width: 39.9%` (= largeur alto Bressan × 194/209, rapport des épaisseurs sur la vue d'ensemble), mobile 74.5%. Entrée de sous-menu, sitemap (priorité 0.8 → **27 URLs**).
+- **Vue d'ensemble** : hauteur du main 1878 → **2655** (3008 − 55 − 298), toutes les cotes reprises de 431:948 et vérifiées au pixel par mesure DOM à 1440. Le Denner est une figure pivotée comme le hautbois (`.instr-fig--denner`, 955×194). Son entête est à **left 261** (et non 246 comme les autres) — c'est la cote de la maquette, reproduite telle quelle.
+- **`alto_groupe.webp` (1970×958) et `soprano_groupe.webp` (1495×840) recomposés par Claude** avec les 4 bois, chaque flûte posée aux cotes exactes de la maquette (rotation 90°, ordre de superposition Figma, ×2) — script Pillow, les sources palissandre sont les PNG « ProPhoto » utilisés dans Figma. Ratios = boîtes de groupe de 431:948. Les anciennes images à 3 bois sont dans git.
+- **Mobile** : 4ᵉ carte (Denner, photo 105×k pour que le socle s'arrête au-dessus des traits) + 4ᵉ trait de progression (le JS compte les cartes, rien à changer). Barre des bois des pages instrument : **20px / padding 12px** (au lieu de 22 / 37) — à 4 bois, l'allemand se touchait à 375px ; écarts mesurés 13px (DE), 16 (EN), 31 (FR).
+- **Écarts volontaires avec la maquette** : titres en « **selon** » (décision du 2026-08-13 ; la maquette dit encore « de ») ; titre Denner « **Alto en fa selon J. Denner en 440 Hz** » (formule des autres instruments, d'après le .doc) au lieu de « Alto 440 Hz selon Denner » ; sous-titres alto/soprano « En buis, olivier, cormier **et palissandre** » (la maquette dit encore « olivier et cormier »).
+- **Corrections de langue dans les textes de Christoph (FR)** : « Je le fabrique cet alto » → « Je fabrique aussi cet alto » ; « lorsqu'on le travail » → « travaille » ; *Dalbergia maritima* en italique avec majuscule ; soprano « aigues » → « aigus », « sonorité équilibre et facile dans l'attaque » → « sonorité équilibrée et faciles dans l'attaque » ; Denner « 18ème » → « 18ᵉ », « 440hz » → « 440 Hz », virgule après « De Jacob Denner ».
+- ⏳ **À faire relire** : toutes les traductions DE/EN de ces nouveaux textes (écrites par Claude), en particulier « randenrot » (DE, betterave — mot suisse choisi exprès ; remplacé par « tiefrot » par Christoph le 2026-12-02) et « Mittelstücke » / « middle joints » pour les « corps interchangeables » du Denner (validé le 2026-12-02). Titles/descriptions des nouvelles pages aussi.
+- **Rail vertical des bois (desktop) : 32 → 26px** (`.wood-rail-btn`, demande de Simeon après relecture — trop gros à 4 bois). Les entêtes d'accordéon restent à 32px ; la barre mobile garde son 20px.
+- 📄 **Fichiers de texte de ces 3 instruments** : `1. Crea/Textes/Nouveaux_instruments_2026-11/` → `FR/`, `DE/`, `EN/`, un .docx par texte (9 fichiers). Chacun contient le texte **tel qu'il est sur le site** (vérifié mot pour mot contre le Staging), puis la liste des corrections faites au français (avant / après / raison) et, pour DE/EN, les choix de traduction à faire relire. Ce sont les fichiers à envoyer à Christoph pour relecture.
+- ✅ Commité et mis en ligne le 2026-12-02 (voir l'entrée du jour).
+
 ### 2026-09-13 — Deux finitions rapides après la mise en ligne trilingue
 
 - ✂️ **Les 6 meta descriptions DE/EN qui dépassaient 155 signes sont resserrées**
@@ -438,13 +470,13 @@ Les bases on-page sont déjà bonnes (titles/descriptions uniques, un seul h1 pa
 
 ### 2026-09-12 — Textes allemands : corrections du père relues et appliquées
 
-- 🗂️ **Les textes du site vivent aussi dans Notion** — page parente **GERMAN** (`https://app.notion.com/p/3c1d57d726ea81a68e59de01b21988d7`), une sous-page par page du site (00 à 10), traduite depuis un arbre FRENCH équivalent. Contient les textes visibles + les alt + les `aria-label`, **pas** les `<title>`/meta/Open Graph (eux ne sont que dans les .docx et le HTML). La page GERMAN porte aussi le **glossaire de traduction** (à tenir à jour quand un terme change : « Instrumentenbauer » et « Räumer » y sont corrigés depuis le 2026-09-12). **Notion = la source à mettre à jour en même temps que les .docx.**
+- 🗂️ **Les textes du site vivent aussi dans Notion** — page parente **GERMAN** (`https://app.notion.com/p/3c1d57d726ea81a68e59de01b21988d7`), une sous-page par page du site (00 à 11), traduite depuis un arbre FRENCH équivalent. Contient les textes visibles + les alt + les `aria-label`, **pas** les `<title>`/meta/Open Graph (eux ne sont que dans les .docx et le HTML). La page GERMAN porte aussi le **glossaire de traduction** (à tenir à jour quand un terme change : « Instrumentenbauer » et « Räumer » y sont corrigés depuis le 2026-09-12). **Notion = la source à mettre à jour en même temps que les .docx.**
 - **Où sont les textes DE** : `1. Crea/Textes/DE/` — ma traduction initiale à la racine, **`Version_corrigee/`** = les fichiers renvoyés corrigés par Christoph (à ne plus toucher, c'est la trace de ce qu'il a envoyé), **`Version_finale/`** = les 11 .docx validés, c'est **la référence** pour intégrer le jour où une version allemande du site sera codée (aucune page DE n'existe à ce jour, le site reste français).
 - **Méthode** (à réutiliser) : extraction du texte des .docx (dézip + `word/document.xml`), diff ma version / sa version, puis un **fichier .txt de retour** avec pour chaque point « Aktuell / Problem / Vorschlag / Antwort » qu'il remplit et renvoie. Marche bien : il a répondu point par point. Les fichiers de retour sont dans `Textes/DE/Rueckmeldung_*.txt`.
 - **Relecture 1** : ses corrections améliorent le texte, mais 8 vraies fautes s'y étaient glissées en tapant (accords, verbe mal placé, « gleichszeitig », un « und » sans virgule qui changeait le sens sur la page hautbois). **Toutes ses réponses sont appliquées dans `Version_finale/` et dans Notion** (16 modifications, vérifiées une à une par diff côté .docx, et par relecture des pages côté Notion).
 - **Décisions de vocabulaire** : « **Räumer** » partout pour l'alésoir (son mot de métier, pas « Reibahle » — la légende d'image qui disait encore « Reibahlen » est alignée) ; « Instrumentenbauer » et non « Instrumentenmacher » (son choix, déjà systématique dans sa version).
 - **Fait sur le site français** : deux erreurs héritées du texte source, les deux confirmées par Christoph — Bressan est né en **1663** (pas 1683) et s'appelle **Pierre Jaillard** (pas « Jalliard », il l'avait mal lu sur Wikipédia). Corrigées **partout** : `alto.html` (texte courant **et** description JSON-LD) + build, et les **trois arbres Notion** (FRENCH, ENGLISH, GERMAN). ⚠️ **Non poussé en ligne à ce stade** — à faire au prochain push.
-- 🗂️ **Notion a trois arbres de textes, pas un seul** : **FRENCH** (`3c1d57d726ea8046bac8c29fd90f6238`), **ENGLISH** (`3c1d57d726ea813ca5ceeb3703080926`) et **GERMAN** (`3c1d57d726ea81a68e59de01b21988d7`), chacun avec les 11 pages 00→10. Le français est la source, l'anglais et l'allemand en sont traduits. ⚠️ **Une correction de fait (date, nom propre, adresse, prix…) doit être reportée dans les trois arbres + le HTML**, sinon la faute survit dans la version qu'on code ensuite. Une correction de langue, elle, ne concerne que son arbre. Il existe aussi un **TYPOGRAPHY GUIDE** séparé dans le même espace.
+- 🗂️ **Notion a trois arbres de textes, pas un seul** : **FRENCH** (`3c1d57d726ea8046bac8c29fd90f6238`), **ENGLISH** (`3c1d57d726ea813ca5ceeb3703080926`) et **GERMAN** (`3c1d57d726ea81a68e59de01b21988d7`), chacun avec les 12 pages 00→11 (11 = alto-denner, ajoutée le 2026-12-02). Le français est la source, l'anglais et l'allemand en sont traduits. ⚠️ **Une correction de fait (date, nom propre, adresse, prix…) doit être reportée dans les trois arbres + le HTML**, sinon la faute survit dans la version qu'on code ensuite. Une correction de langue, elle, ne concerne que son arbre. Il existe aussi un **TYPOGRAPHY GUIDE** séparé dans le même espace.
 - ✅ **Startseite, tour 2 — clos.** Il n'avait pas répondu pour l'accueil car il a retrouvé **sa propre version allemande** du texte (« Wie ist die man auf Idee verfallen.docx »). Elle remplace le titre + les 4 paragraphes de la section « Warum » ; le reste de la page est inchangé. Deuxième feuille de retour envoyée (7 fautes de frappe déjà corrigées + 3 questions), **toutes ses réponses appliquées** dans `Version_finale/01_Startseite.docx` et dans Notion : siècle corrigé en « 17. und 18. », plus-que-parfait → prétérit, et **deux corrections refusées, remises comme il les voulait** (« unter andern » gardé, pas de virgule après « aus dem Barock »).
 - ⚠️ **Son texte allemand n'est plus une traduction du français** (contenu différent : Bach/Händel, Traversos, labium/canal/bloc en fin de section, 23% plus long). **C'est voulu, validé par Simeon — ne pas le signaler comme un écart et ne pas aligner les deux langues.** Sur les textes de son père : ne remonter que les fautes de langue et les erreurs de fait, pas les remarques de style ou d'édition.
 - ✅ **Propagation FR + EN (2026-09-12)** : en corrigeant l'allemand, Christoph a aussi **ajouté des faits** qui ne dépendaient pas de la langue et qui manquaient donc au français (en ligne !) et à l'anglais. Les **9 points** reportés dans les trois arbres Notion **et** dans le HTML français : Schlegel reprend l'atelier de son père **à 16 ans** à la mort de celui-ci · hautbois accordé **à l'origine** en 408/410 · **Brüggen** a recherché et racheté tôt les instruments baroques · les instruments de **Bressan** étaient très recherchés de ses contemporains · alto **réaccordé de 408 à 415 Hz pour correspondre au diapason baroque actuel** · le buis **se déforme avec le temps sous l'effet du jeu**, nœuds **pris dans le bois** · graves de l'alto **chaleureux** (et non « puissants ») · soprano : équilibre **entre graves et aigus** (et non « entre tous les registres ») · **Denise Rutishauser, facteur d'instruments**. ⚠️ Deux de ces points corrigent des descriptions **de ses propres instruments** : ne pas les traiter comme du style. Pensé aussi aux **descriptions JSON-LD** d'alto.html et soprano.html, qui reprenaient les mêmes formules.

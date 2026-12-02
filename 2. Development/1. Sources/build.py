@@ -31,7 +31,7 @@ OG_IMAGE = BASE + "assets/img/hero-home.webp"
 LASTMOD = "2026-09-12"
 # Priorités du sitemap, par page (les pages légales en noindex en sont exclues)
 PRIORITY = {"index": "1.0", "instruments": "0.9", "soprano": "0.8", "alto": "0.8",
-            "hautbois": "0.8", "atelier": "0.7", "biographie": "0.7", "contact": "0.7"}
+            "hautbois": "0.8", "alto-denner": "0.8", "atelier": "0.7", "biographie": "0.7", "contact": "0.7"}
 
 # Langue servie à la racine du site (pas de préfixe de dossier)
 ROOT_LANG = "fr"

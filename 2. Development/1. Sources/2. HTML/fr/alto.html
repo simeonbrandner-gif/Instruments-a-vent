@@ -1,6 +1,6 @@
 #meta
 title: Flûte à bec alto en fa d’après P.J. Bressan, 415 Hz — Genève
-description: Flûte à bec alto en fa d’après P.J. Bressan, accordée en 415 Hz, fabriquée en buis, en olivier ou en cormier par Christoph Brandner, facteur d’instruments à vent baroques à Genève.
+description: Flûte à bec alto en fa d’après P.J. Bressan, accordée en 415 Hz, fabriquée en buis, olivier, cormier ou palissandre par Christoph Brandner, facteur d’instruments à vent baroques à Genève.
 css: instruments.css
 nav: instruments
 body-class: page-instrument
@@ -14,8 +14,8 @@ robots: index
     "category": "Flûte à bec baroque",
     "url": "https://atelier-brandner.ch/alto.html",
     "image": "https://atelier-brandner.ch/assets/img/alto_groupe.webp",
-    "description": "Copie de la flûte à bec alto en fa de Pierre Jaillard dit Bressan, d’après l’original de la collection Frans Brüggen (plans de F. Morgan), adaptée du diapason 408 Hz au diapason 415 Hz. Fabriquée à la main en buis, en olivier ou en cormier. Graves volumineux et chaleureux, grande homogénéité dans tous les registres.",
-    "material": ["Buis", "Olivier", "Cormier"],
+    "description": "Copie de la flûte à bec alto en fa de Pierre Jaillard dit Bressan, d’après l’original de la collection Frans Brüggen (plans de F. Morgan), adaptée du diapason 408 Hz au diapason 415 Hz. Fabriquée à la main en buis, en olivier, en cormier ou en palissandre. Graves volumineux et chaleureux, grande homogénéité dans tous les registres.",
+    "material": ["Buis", "Olivier", "Cormier", "Palissandre"],
     "brand": { "@id": "https://atelier-brandner.ch/#atelier" },
     "manufacturer": { "@id": "https://atelier-brandner.ch/#atelier" },
     "additionalProperty": [
@@ -48,6 +48,7 @@ robots: index
         <button type="button" class="wood-rail-btn" data-wood="buis" aria-current="true">Buis</button>
         <button type="button" class="wood-rail-btn" data-wood="olivier">Olivier</button>
         <button type="button" class="wood-rail-btn" data-wood="cormier">Cormier</button>
+        <button type="button" class="wood-rail-btn" data-wood="palissandre">Palissandre</button>
       </nav>
     </div>
 
@@ -55,6 +56,7 @@ robots: index
       <img class="is-active" data-wood="buis" src="{{ROOT}}assets/img/alto_415_bressan_buis.webp" width="1250" height="5429" alt="Flûte à bec alto en fa en buis, posée sur un socle de pierre">
       <img data-wood="olivier" src="{{ROOT}}assets/img/alto_415_bressan_olivier.webp" width="1250" height="5458" alt="Flûte à bec alto en fa en olivier, posée sur un socle de pierre">
       <img data-wood="cormier" src="{{ROOT}}assets/img/alto_415_bressan_cormier.webp" width="1250" height="5422" alt="Flûte à bec alto en fa en cormier, posée sur un socle de pierre">
+      <img data-wood="palissandre" src="{{ROOT}}assets/img/alto_415_bressan_palissandre.webp" width="1250" height="5429" alt="Flûte à bec alto en fa en palissandre, posée sur un socle de pierre">
     </div>
 
     <div class="instrument-panel">
@@ -74,6 +76,7 @@ robots: index
           <button type="button" class="wood-rail-btn" data-wood="buis" aria-current="true">Buis</button>
           <button type="button" class="wood-rail-btn" data-wood="olivier">Olivier</button>
           <button type="button" class="wood-rail-btn" data-wood="cormier">Cormier</button>
+        <button type="button" class="wood-rail-btn" data-wood="palissandre">Palissandre</button>
         </nav>
 
         <section class="wood-acc is-open" data-wood="buis">
@@ -100,6 +103,15 @@ robots: index
           <div class="wood-body">
             <div class="wood-body-inner">
               <p>Enfin je fabrique une version en cormier. Le cormier donne des instruments avec un charme discret et chaleureux. Cette version est particulièrement adaptée à la musique de chambre ou en ensemble de flûte.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="wood-acc" data-wood="palissandre">
+          <h2><button type="button" class="acc-head" aria-expanded="false">Palissandre</button></h2>
+          <div class="wood-body">
+            <div class="wood-body-inner">
+              <p>Je fabrique aussi cet alto en palissandre (<i>Dalbergia maritima</i>). Le palissandre est un bois plus dense que le buis. D’une couleur rouge betterave lorsqu’on le travaille, il devient presque noir exposé à la lumière. C’est un bois qui donne des instruments à la sonorité très puissante et brillante, mais chaleureuse dans les graves.</p>
             </div>
           </div>
         </section>

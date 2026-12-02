@@ -1,10 +1,12 @@
 /* ==========================================================================
    Page Instruments — vue d'ensemble « bois groupés » (desktop)
-   Maquette Figma (1440px) : 49:1178.
-   3 instruments (hautbois, alto, soprano). Chaque groupe = un titre (48px) +
-   un sous-titre orange listant les bois (« En buis, olivier et cormier »),
-   puis les photos couchées : hautbois = 1 portrait pivoté 90° ; alto & soprano
-   = une SEULE image horizontale de groupe (les 3 bois + le socle réunis).
+   Maquette Figma (1440px) : 431:948 (fichier « Assets - Suivi PROD »,
+   2026-11-26 — remplace 49:1178).
+   4 instruments (hautbois, alto Bressan, alto Denner, soprano). Chaque groupe
+   = un titre (48px) + un sous-titre orange listant les bois, puis les photos
+   couchées : hautbois et Denner = 1 portrait pivoté 90° ; alto & soprano
+   = une SEULE image horizontale de groupe (les 4 bois + le socle réunis,
+   recomposée aux cotes exactes de la maquette).
    Le zoom au défilement (main.js, sur .instr-fig) : origine haut-gauche,
    +20 % max — la croissance part vers le bas et la droite. Au survol, tout le
    groupe grandit en bloc (+10%). Composition homothétique via --u (1px à 1440,
@@ -16,7 +18,7 @@
 .instr-index {
   --u: min(calc(100vw / 1440), 1px);
   position: relative;
-  height: calc(1878 * var(--u)); /* 2231 (maquette) − 55 (menu) − 298 (footer) */
+  height: calc(2655 * var(--u)); /* 3008 (maquette) − 55 (menu) − 298 (footer) */
   flex: none; /* annule le flex:1 de layout.css (flex-basis:0 écraserait notre hauteur) */
   overflow: clip; /* les photos zoomées peuvent sortir à droite sans scroll horizontal */
 }
@@ -31,7 +33,8 @@
 
 .instr-group-head--hautbois { top: calc(133 * var(--u)); }
 .instr-group-head--alto     { top: calc(628 * var(--u)); }
-.instr-group-head--soprano  { top: calc(1264.24 * var(--u)); }
+.instr-group-head--denner   { top: calc(1347 * var(--u)); left: calc(261 * var(--u)); } /* 261 et non 246 : cote de la maquette */
+.instr-group-head--soprano  { top: calc(1781 * var(--u)); }
 
 .instr-head,
 .instr-sub {
@@ -121,12 +124,14 @@
    Hautbois : photo portrait unique pivotée 90° (--thick × --len).
    Alto / Soprano : image de groupe horizontale — --len = largeur d'affichage,
    --thick = hauteur d'affichage (boîte de groupe de la maquette, = ½ des px
-   du PNG livré → ratio respecté, aucune déformation). */
+   du webp → ratio respecté, aucune déformation). */
 
 .instr-fig--hautbois { top: calc(204 * var(--u)); left: calc(-181 * var(--u)); --len: 1547.378; --thick: 255; }
 
-.instr-fig--alto    { top: calc(699 * var(--u));     left: calc(-138 * var(--u)); --len: 984.786; --thick: 396.244; }
-.instr-fig--soprano { top: calc(1335.24 * var(--u)); left: calc(-95 * var(--u));  --len: 745.958; --thick: 345.407; }
+.instr-fig--denner { top: calc(1418 * var(--u)); left: calc(-93 * var(--u)); --len: 955; --thick: 194; }
+
+.instr-fig--alto    { top: calc(699 * var(--u));  left: calc(-138 * var(--u)); --len: 985;     --thick: 479; }
+.instr-fig--soprano { top: calc(1852 * var(--u)); left: calc(-95 * var(--u));  --len: 747.473; --thick: 420; }
 
 /* ==========================================================================
    Cartes mobiles (identiques à la page d'origine — maquettes 44:766/777/791)
@@ -232,6 +237,15 @@
   .card--hautbois .card-media img {
     left: calc(37 * var(--k));
     top: calc(22 * var(--k));
+    width: calc(105 * var(--k));
+  }
+
+  /* Alto Denner : une seule photo (pas de maquette mobile dédiée). Largeur
+     choisie pour que le socle s'arrête ~25px au-dessus des traits de
+     progression (bas de la photo à 554 sur 623, traits à 579) */
+  .card--denner .card-media img {
+    left: calc(37 * var(--k));
+    top: calc(37 * var(--k));
     width: calc(105 * var(--k));
   }
 
